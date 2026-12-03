@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1b0c10;
+    }
+    .canva-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .open-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #openBtn {
+      padding: 12px 28px;
+      border: 0;
+      border-radius: 999px;
+      background: #6b1d2f;
+      color: #fff8f0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    #openBtn:hover {
+      background: #83243a;
+    }
+    #yt-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    class="canva-frame"
+    src="https://engage-ayu-taufiq.my.canva.site/"
+    allowfullscreen
+    loading="eager"
+  ></iframe>
+
+  <div class="open-bar">
+    <button id="openBtn" type="button">Open</button>
+  </div>
+
+  <div id="yt-player"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const VIDEO_ID = "atYNqvZcQ3M";
+    const TARGET_URL = "halaman-inti.html?play=1";
+    let player = null;
+    let playerReady = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("yt-player", {
+        height: "1",
+        width: "1",
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          loop: 1,
+          playlist: VIDEO_ID,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            playerReady = true;
+          }
+        }
+      });
+    }
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      if (playerReady && player && typeof player.playVideo === "function") {
+        player.playVideo();
+      }
+      setTimeout(() => {
+        window.location.href = TARGET_URL;
+      }, 900);
+    });
+  </script>
+</body>
+</html>
